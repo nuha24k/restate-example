@@ -1,0 +1,20 @@
+# docker-compose.yml
+version: '3.8'
+services:
+  your-rust-service:
+    build: .
+    ports:
+      - "9080:9080"
+      - "9070:9070"
+      - "8080:8080"
+    networks:
+      - restate-network
+
+  restate:
+    # konfigurasi restate
+    networks:
+      - restate-network
+
+networks:
+  restate-network:
+    driver: bridge
